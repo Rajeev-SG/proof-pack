@@ -159,16 +159,25 @@ export function UrlIntakeForm() {
 
         {state.status === "complete" && (
           <div className="space-y-4">
-            <div className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                Review pack
-              </p>
-              <p className="font-[family-name:var(--font-display)] text-2xl leading-tight text-[var(--ink)]">
-                {state.review.score.value}/100 · {state.review.score.label}
-              </p>
-              <p className="text-sm leading-7 text-[var(--muted)]">
-                {state.review.score.explanation}
-              </p>
+            <div className="rounded-[1.5rem] border border-[var(--line)] bg-[color:color-mix(in_oklab,var(--accent-soft)_44%,white)] p-4 sm:p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
+                    Review pack
+                  </p>
+                  <p className="font-[family-name:var(--font-display)] text-3xl leading-tight text-[var(--ink)] sm:text-4xl">
+                    {state.review.score.value}/100
+                  </p>
+                </div>
+                <div className="max-w-md space-y-2">
+                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                    {state.review.score.label}
+                  </p>
+                  <p className="text-sm leading-7 text-[var(--ink)]">
+                    {state.review.score.explanation}
+                  </p>
+                </div>
+              </div>
             </div>
             <article className="space-y-2 border-t border-[var(--line)] pt-4 text-sm leading-7 text-[var(--ink)]">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
@@ -223,7 +232,7 @@ export function UrlIntakeForm() {
             </article>
             <article className="space-y-3 border-t border-[var(--line)] pt-4 text-sm leading-7 text-[var(--ink)]">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                Observed signals
+                Observed facts
               </p>
               <dl className="grid gap-3">
                 <div>

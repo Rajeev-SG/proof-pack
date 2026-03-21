@@ -33,35 +33,20 @@ export default function Home() {
             <aside className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--paper)] p-5 sm:p-6">
               <div className="space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                  Live MVP
+                  Review method
                 </p>
                 <p className="font-[family-name:var(--font-display)] text-2xl leading-tight text-[var(--ink)]">
-                  Proof Pack now turns page signals into a lightweight launch
-                  review.
+                  Lightweight by design, useful by structure.
                 </p>
                 <p className="text-sm leading-7 text-[var(--muted)]">
-                  This release is deliberately deterministic and cheap to run.
-                  The final slice focuses on design polish, deployment, and the
-                  proof loop.
+                  Proof Pack reads visible page signals first, then turns them
+                  into a short launch memo you can act on quickly.
                 </p>
-                <dl className="grid gap-3 border-t border-[var(--line)] pt-4 text-sm text-[var(--muted)]">
-                  <div className="flex items-center justify-between gap-4">
-                    <dt>Stack</dt>
-                    <dd className="text-right text-[var(--ink)]">
-                      Next.js on Vercel
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4">
-                    <dt>Input scope</dt>
-                    <dd className="text-right text-[var(--ink)]">Public URLs</dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4">
-                    <dt>Output posture</dt>
-                    <dd className="text-right text-[var(--ink)]">
-                      Deterministic first
-                    </dd>
-                  </div>
-                </dl>
+                <ul className="grid gap-3 border-t border-[var(--line)] pt-4 text-sm leading-7 text-[var(--muted)]">
+                  <li>- reads headlines, CTA labels, structure, and metadata</li>
+                  <li>- flags obvious accessibility and mobile risks before a deep audit</li>
+                  <li>- scores only what the page lets it verify directly</li>
+                </ul>
               </div>
             </aside>
           </div>
@@ -135,12 +120,12 @@ export default function Home() {
 
           <article className="rounded-[2rem] border border-[var(--line)] bg-[color:color-mix(in_oklab,var(--accent-soft)_38%,white)] p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-              What comes next
+              Use the pack like this
             </p>
             <ol className="mt-4 space-y-3 text-sm leading-7 text-[var(--ink)]">
-              <li>1. Tighten the visual system and reduce leftover internal copy</li>
-              <li>2. Deploy to a public Vercel URL</li>
-              <li>3. Run design-proof and acceptance-proof on desktop and mobile</li>
+              <li>1. Read the summary to see what a fresh visitor is likely to infer first.</li>
+              <li>2. Fix the top two hierarchy or checklist risks before broader polish.</li>
+              <li>3. Re-run the page after edits until the score and suggestions stabilize.</li>
             </ol>
           </article>
         </section>
