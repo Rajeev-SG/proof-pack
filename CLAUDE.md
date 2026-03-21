@@ -18,7 +18,7 @@ Use this repo through the issue-driven workflow.
 
 ## Active Workflow
 
-1. `RAJ-33` / GitHub `#2`: foundation and URL intake
+1. `RAJ-33` / GitHub `#2`: foundation and URL intake, merged
 2. `RAJ-34` / GitHub `#3`: review-pack generation
 3. `RAJ-35` / GitHub `#4`: polish, deploy, and proof
 

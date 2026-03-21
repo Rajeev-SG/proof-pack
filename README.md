@@ -39,7 +39,7 @@ pnpm build
 
 ## Exact Next Step
 
-Finish issue `#2` / `RAJ-33`, open or reuse its PR, then move to issue `#3` / `RAJ-34` for full review-pack generation and issue `#4` / `RAJ-35` for polish, deployment, and proof.
+Complete issue `#3` / `RAJ-34` for full review-pack generation, then move to issue `#4` / `RAJ-35` for polish, deployment, and proof.
 
 ## Workflow State
 
@@ -47,7 +47,7 @@ Finish issue `#2` / `RAJ-33`, open or reuse its PR, then move to issue `#3` / `R
 - Shared Linear project: `Proof Pack`
 - PRD issue: GitHub `#1`, Linear `RAJ-32`
 - Execution issues:
-  - GitHub `#2`, Linear `RAJ-33`: foundation and URL intake
+  - GitHub `#2`, Linear `RAJ-33`: foundation and URL intake, completed through PR `#5`
   - GitHub `#3`, Linear `RAJ-34`: review-pack generation
   - GitHub `#4`, Linear `RAJ-35`: polish, deploy, and proof
 - Docs-sweep was intentionally skipped because the blank repo and chosen stack did not present enough external unknowns to justify a stored research pack before planning

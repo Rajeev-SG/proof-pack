@@ -33,15 +33,16 @@ export default function Home() {
             <aside className="rounded-[1.75rem] border border-[var(--line)] bg-[var(--paper)] p-5 sm:p-6">
               <div className="space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                  Foundation slice
+                  Live MVP
                 </p>
                 <p className="font-[family-name:var(--font-display)] text-2xl leading-tight text-[var(--ink)]">
-                  The app is now wired for public URL intake and reachability
-                  checks.
+                  Proof Pack now turns page signals into a lightweight launch
+                  review.
                 </p>
                 <p className="text-sm leading-7 text-[var(--muted)]">
-                  This slice proves the repo, form, API route, and error path.
-                  The next slice expands the response into a full review pack.
+                  This release is deliberately deterministic and cheap to run.
+                  The final slice focuses on design polish, deployment, and the
+                  proof loop.
                 </p>
                 <dl className="grid gap-3 border-t border-[var(--line)] pt-4 text-sm text-[var(--muted)]">
                   <div className="flex items-center justify-between gap-4">
@@ -134,12 +135,12 @@ export default function Home() {
 
           <article className="rounded-[2rem] border border-[var(--line)] bg-[color:color-mix(in_oklab,var(--accent-soft)_38%,white)] p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-              Current delivery path
+              What comes next
             </p>
             <ol className="mt-4 space-y-3 text-sm leading-7 text-[var(--ink)]">
-              <li>1. Foundation and URL intake</li>
-              <li>2. Review pack generation</li>
-              <li>3. Polish, deploy, and proof</li>
+              <li>1. Tighten the visual system and reduce leftover internal copy</li>
+              <li>2. Deploy to a public Vercel URL</li>
+              <li>3. Run design-proof and acceptance-proof on desktop and mobile</li>
             </ol>
           </article>
         </section>
