@@ -4,7 +4,7 @@ Proof Pack is a lightweight launch-review tool for indie makers and consultants.
 
 ## Lifecycle Stage
 
-This repository is in active MVP implementation through the issue-driven workflow. Planning artifacts exist, the product stack is live, and execution is moving through GitHub issues, Linear issues, branches, PRs, deploys, and browser proof.
+This repository is in the final proof and close-out stage for the MVP. Planning artifacts exist, the product is deployed live, and the last execution slice is aligning deploy, proof, PR, and ticket state.
 
 ## Current Stack
 
@@ -61,7 +61,13 @@ vercel
 vercel deploy --prod
 ```
 
-The final live URL used for proof will be written back into the README, PR, and Linear close-out during issue `#4`.
+Current live URL: `https://proof-pack.vercel.app`
+
+Current proof artifacts:
+
+- `output/acceptance/design-proof.md`
+- `output/acceptance/acceptance-proof.md`
+- `output/playwright/`
 
 ## Delivery Contract
 

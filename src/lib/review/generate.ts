@@ -11,11 +11,22 @@ function unique<T>(values: T[]) {
   return Array.from(new Set(values));
 }
 
+function cleanOfferText(value: string | null) {
+  if (!value) {
+    return null;
+  }
+
+  return value
+    .replace(/^https?:\/\/\S+\s*-\s*/i, "")
+    .replace(/^https?:\/\/\S+/i, "")
+    .trim();
+}
+
 function summarizeOffer(snapshot: PageSnapshot) {
   return (
-    snapshot.pageDescription ||
-    snapshot.primaryHeading ||
-    snapshot.pageTitle ||
+    cleanOfferText(snapshot.pageDescription) ||
+    cleanOfferText(snapshot.primaryHeading) ||
+    cleanOfferText(snapshot.pageTitle) ||
     "a product or service with limited visible context"
   );
 }
@@ -254,7 +265,9 @@ export function buildReviewPack(snapshot: PageSnapshot): ReviewPack {
 
   return {
     summary: `This page appears to be positioning ${summarizeOffer(snapshot)}. The primary message is carried by ${
-      snapshot.primaryHeading || "the page title and supporting copy"
+      cleanOfferText(snapshot.primaryHeading) ||
+      cleanOfferText(snapshot.pageTitle) ||
+      "the page title and supporting copy"
     }, and the current page structure gives Proof Pack enough signal to infer the intended audience and next action.`,
     hierarchyCritique: {
       verdict:
