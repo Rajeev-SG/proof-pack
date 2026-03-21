@@ -25,3 +25,11 @@ Use this repo through the issue-driven workflow.
 ## Proof Bar
 
 User-facing changes require both design proof and acceptance proof on desktop and mobile before the work is complete.
+
+## Design Rejection Rules
+
+- Fail the pass if desktop layout wastes width or creates long narrow panels.
+- Fail the pass if the page falls into stacked-card composition with accidental whitespace.
+- Fail the pass if the primary workflow is visually weaker than secondary explanatory content.
+- Do not treat "responsive" as evidence of good design. Use fresh screenshots and judge composition directly.
+- In critique and audit, explicitly check desktop proportion, panel width, whitespace intent, and AI-slop tells before moving to proof.

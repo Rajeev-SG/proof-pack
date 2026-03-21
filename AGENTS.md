@@ -50,6 +50,20 @@ This repo is for Proof Pack, a user-facing product that should be delivered thro
   - `acceptance-proof`
 - Proof must cover desktop and mobile, include console checks, and verify task sequencing as well as layout quality.
 
+## Design Rejection Rules
+
+- Fail the design pass if desktop uses long narrow reading columns when there is enough width for a broader composition.
+- Fail the design pass if the page reads like stacked cards inside more cards instead of an intentional layout.
+- Fail the design pass if large areas of whitespace feel accidental rather than balancing adjacent content.
+- Fail the design pass if the primary action or result area is visually weaker than secondary explanatory content.
+- Do not accept "responsive" as evidence of quality. Desktop composition, proportion, and visual rhythm must be judged directly from fresh screenshots.
+- In `critique` and `audit`, explicitly answer:
+  - does the desktop layout use width well?
+  - are any panels unnaturally tall and narrow?
+  - is whitespace intentional or just leftover?
+  - does this still look obviously AI-generated?
+- If any answer is weak, run `distill` before `polish` and do not proceed to proof until the structural layout is fixed.
+
 ## Current Next Step
 
 Complete `RAJ-34` / GitHub issue `#3`, then move into `RAJ-35` for deployment and final proof.

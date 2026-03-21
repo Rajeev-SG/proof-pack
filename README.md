@@ -76,3 +76,7 @@ Current proof artifacts:
 3. Keep GitHub and Linear cross-linked
 4. Run the layered design gate for user-facing work
 5. Do not move Linear issues to `Done` until merge, deploy, and proof are all complete
+
+## Design Gate Notes
+
+For this repo, a design pass fails by default if desktop layout wastes width, creates tall narrow panels, or falls back to stacked-card composition with accidental whitespace. Fresh desktop and mobile screenshots must show intentional proportion, clear task sequence, and a visually dominant review workflow before the pass can be considered complete.

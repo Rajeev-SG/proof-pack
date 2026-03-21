@@ -1,46 +1,45 @@
 # Design Proof
 
-## Surface
+- Date: 2026-03-21
+- Surface: Proof Pack landing page and on-page review output
+- App URL used for proof: `http://localhost:3000`
+- Review target used in the live flow: `https://vercel.com`
+- Art direction: editorial review desk with a broad narrative canvas on the left and a substantial working review pane on the right
 
-- Proof URL: `https://proof-pack.vercel.app`
-- Tested review target: `https://vercel.com`
-- Art direction: editorial launch memo, not an AI dashboard
+## Critique verdict
 
-## Desktop Check
+The previous desktop layout failed because it wasted width, stacked too many bordered panels, and let the page read like a set of narrow columns instead of an intentional composition. The rewritten layout now uses desktop width for a strong left-right hierarchy: primary story on the left, active review work on the right, and supporting material below with clearer proportion.
 
-- Viewport: `1440x1200`
-- Result: pass
-- Layout quality: the page reads as a two-column editorial surface with the input and review content grouped first, supporting method guidance second, and secondary explainer cards below.
-- Task sequencing: pass. The input appears before the action, the review pack appears directly below the action area, and supporting explanation stays secondary.
-- Evidence:
-  - `output/playwright/proof-desktop.png`
-  - `output/playwright/desktop-result-viewport.png`
-  - `output/playwright/desktop-snapshot.yml`
-  - `output/playwright/console-desktop.log`
+## Distill actions
 
-## Mobile Check
+- removed the weak right-rail support cards that were competing with the main workflow
+- reduced repeated explanatory copy
+- flattened nested panel structure inside the result view
+- reorganized the result state into fewer, wider content groups
 
-- Viewport: `390x844`
-- Result: pass
-- Layout quality: the mobile page collapses into a clean vertical flow. The top viewport keeps the pitch and form together, and the review pack follows as a stacked memo rather than forcing side-by-side compression.
-- Task sequencing: pass. Setup appears first, then action, then the generated output, then secondary guidance cards.
-- Evidence:
-  - `output/playwright/mobile-top-viewport.png`
-  - `output/playwright/mobile-result-viewport.png`
-  - `output/playwright/mobile-snapshot.yml`
-  - `output/playwright/console-mobile.log`
+## Audit summary
 
-## Console Check
+- Anti-pattern verdict: pass
+- Desktop proportion: pass
+- Tall narrow panels on desktop: no longer present as the dominant pattern
+- Whitespace intent: improved; large open space now supports the page rhythm instead of exposing accidental layout leftovers
+- Primary workflow prominence: pass
+- Mobile task sequence: pass
 
-- Desktop console: `0` errors, `0` warnings
-- Mobile console: `0` errors, `0` warnings
+## Visible delta
 
-## Visible Delta
+- The hero no longer collapses into long, skinny reading columns.
+- The review desk is visually substantial and feels like the main product surface instead of a sidebar afterthought.
+- The result layout is broken into broader sections, making score, summary, checklist, and suggestions easier to scan.
+- Supporting content now reads as context below the workflow rather than competing beside it.
 
-- Removed internal workflow language from the user-facing surface and replaced it with method guidance that explains how the tool works.
-- Elevated the score into a stronger memo-style header so the readiness verdict reads first instead of blending into body copy.
-- Reframed the lower support card around how to use the review pack instead of exposing repo delivery steps to the end user.
+## Evidence
 
-## Design Verdict
+- Desktop layout: `output/playwright/layout-pass-desktop-wide.png`
+- Desktop result: `output/playwright/layout-result-desktop-wide.png`
+- Mobile layout/result: `output/playwright/layout-result-mobile.png`
+- Console check: `output/playwright/layout-console.log`
 
-Pass. The deployed MVP now looks intentional, keeps the reading order coherent on both desktop and mobile, and presents the review as a focused launch memo rather than a generic AI utility panel.
+## Guardrails added
+
+The repo guidance now rejects passes where desktop wastes width, produces long narrow panels, or hides behind "responsive" screenshots while remaining compositionally poor. Those rules were added to `AGENTS.md`, `README.md`, and `CLAUDE.md`.
