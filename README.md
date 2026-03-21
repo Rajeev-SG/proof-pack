@@ -4,7 +4,7 @@ Proof Pack is a lightweight launch-review tool for indie makers and consultants.
 
 ## Lifecycle Stage
 
-This repository is in the final proof and close-out stage for the MVP. Planning artifacts exist, the product is deployed live, and the last execution slice is aligning deploy, proof, PR, and ticket state.
+This repository is in shipped MVP maintenance. Planning artifacts remain in the repo as the system of record, the product is deployed live, and current work is focused on keeping design proof, README evidence, and workflow state aligned.
 
 ## Current Stack
 
@@ -39,7 +39,7 @@ pnpm build
 
 ## Exact Next Step
 
-Complete issue `#3` / `RAJ-34` for full review-pack generation, then move to issue `#4` / `RAJ-35` for polish, deployment, and proof.
+Review the latest live layout and decide whether the next slice should target stronger visual polish, broader review heuristics, or tighter proof automation.
 
 ## Workflow State
 
@@ -48,9 +48,23 @@ Complete issue `#3` / `RAJ-34` for full review-pack generation, then move to iss
 - PRD issue: GitHub `#1`, Linear `RAJ-32`
 - Execution issues:
   - GitHub `#2`, Linear `RAJ-33`: foundation and URL intake, completed through PR `#5`
-  - GitHub `#3`, Linear `RAJ-34`: review-pack generation
-  - GitHub `#4`, Linear `RAJ-35`: polish, deploy, and proof
+  - GitHub `#3`, Linear `RAJ-34`: review-pack generation, completed through PR `#6`
+  - GitHub `#4`, Linear `RAJ-35`: polish, deploy, and proof, completed through PR `#7`
 - Docs-sweep was intentionally skipped because the blank repo and chosen stack did not present enough external unknowns to justify a stored research pack before planning
+
+## Current Screenshots
+
+Idle state at wide desktop:
+
+![Proof Pack wide desktop idle](output/playwright/layout-wide-1575.png)
+
+Generated review pack at wide desktop:
+
+![Proof Pack wide desktop result](output/playwright/layout-wide-result-1575.png)
+
+Generated review pack at mobile width:
+
+![Proof Pack mobile result](output/playwright/layout-result-mobile-390.png)
 
 ## Deployment Guidance
 
