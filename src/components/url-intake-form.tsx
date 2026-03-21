@@ -142,7 +142,7 @@ export function UrlIntakeForm() {
             <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
               After submit
             </p>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-4">
               <div className="space-y-2">
                 <p className="font-[family-name:var(--font-display)] text-2xl leading-tight text-[var(--ink)]">
                   The generated review pack appears here.
@@ -197,84 +197,42 @@ export function UrlIntakeForm() {
         )}
 
         {state.status === "complete" && (
-          <div className="space-y-5">
-            <div className="grid gap-3 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]">
-              <div className="rounded-[1.6rem] border border-[var(--line)] bg-[color:color-mix(in_oklab,var(--accent-soft)_54%,white)] p-4 sm:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                  Ship readiness
-                </p>
-                <p className="mt-3 font-[family-name:var(--font-display)] text-[3.4rem] leading-none text-[var(--ink)]">
-                  {state.review.score.value}
-                  <span className="ml-1 text-2xl text-[var(--muted)]">/100</span>
-                </p>
-                <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-                  {state.review.score.label}
-                </p>
+          <div className="space-y-4">
+            <div className="rounded-[1.6rem] border border-[var(--line)] bg-[color:color-mix(in_oklab,var(--accent-soft)_54%,white)] p-4 sm:p-5">
+              <div className="flex flex-col gap-3">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
+                    Ship readiness
+                  </p>
+                  <p className="mt-3 font-[family-name:var(--font-display)] text-[3.4rem] leading-none text-[var(--ink)]">
+                    {state.review.score.value}
+                    <span className="ml-1 text-2xl text-[var(--muted)]">/100</span>
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
+                    {state.review.score.label}
+                  </p>
+                  <p className="mt-2 text-sm leading-7 text-[var(--ink)]">
+                    {state.review.score.explanation}
+                  </p>
+                </div>
               </div>
-
-              <div className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                  Score explanation
-                </p>
-                <p className="mt-3 text-sm leading-7 text-[var(--ink)]">
-                  {state.review.score.explanation}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid gap-3 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-              <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                  Summary
-                </p>
-                <p className="mt-3 text-sm leading-7 text-[var(--ink)]">
-                  {state.review.summary}
-                </p>
-              </article>
-
-              <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                  Observed facts
-                </p>
-                <dl className="mt-3 grid gap-3 text-sm leading-7 text-[var(--ink)]">
-                  <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-                      Normalized URL
-                    </dt>
-                    <dd>{state.normalizedUrl}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-                      Primary heading
-                    </dt>
-                    <dd>{state.snapshot.primaryHeading ?? "No H1 detected"}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-                      Description
-                    </dt>
-                    <dd>
-                      {state.snapshot.pageDescription ?? "No meta description found"}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-                      CTA labels
-                    </dt>
-                    <dd>
-                      {state.review.signals.callToActions.length > 0
-                        ? state.review.signals.callToActions.join(", ")
-                        : "No obvious CTA labels detected"}
-                    </dd>
-                  </div>
-                </dl>
-              </article>
             </div>
 
             <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                Hierarchy and clarity
+                Summary
               </p>
+              <p className="mt-3 text-sm leading-7 text-[var(--ink)]">
+                {state.review.summary}
+              </p>
+            </article>
+
+            <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
+                  Hierarchy and clarity
+                </p>
               <p className="mt-3 font-semibold leading-7 text-[var(--ink)]">
                 {state.review.hierarchyCritique.verdict}
               </p>
@@ -290,42 +248,78 @@ export function UrlIntakeForm() {
               </p>
             </article>
 
-            <div className="grid gap-3 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-              <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                  Accessibility and mobile checklist
-                </p>
-                <div className="mt-4 grid gap-3">
-                  {state.review.checklist.map((item) => (
-                    <ChecklistRow key={item.title} item={item} />
-                  ))}
-                </div>
-              </article>
+            <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
+                Accessibility and mobile checklist
+              </p>
+              <div className="mt-4 grid gap-3">
+                {state.review.checklist.map((item) => (
+                  <ChecklistRow key={item.title} item={item} />
+                ))}
+              </div>
+            </article>
 
-              <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
-                  Improve next
-                </p>
-                <div className="mt-4 grid gap-3">
-                  {state.review.suggestions.map((suggestion, index) => (
-                    <div
-                      key={suggestion.title}
-                      className="rounded-[1.2rem] border border-[var(--line)] bg-[color:color-mix(in_oklab,var(--accent-soft)_24%,white)] p-4"
-                    >
-                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
-                        Suggestion {index + 1}
-                      </p>
-                      <p className="mt-2 font-semibold text-[var(--ink)]">
-                        {suggestion.title}
-                      </p>
-                      <p className="mt-1 text-sm leading-7 text-[var(--muted)]">
-                        {suggestion.detail}
-                      </p>
-                    </div>
-                  ))}
+            <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
+                Improve next
+              </p>
+              <div className="mt-4 grid gap-3">
+                {state.review.suggestions.map((suggestion, index) => (
+                  <div
+                    key={suggestion.title}
+                    className="rounded-[1.2rem] border border-[var(--line)] bg-[color:color-mix(in_oklab,var(--accent-soft)_24%,white)] p-4"
+                  >
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">
+                      Suggestion {index + 1}
+                    </p>
+                    <p className="mt-2 font-semibold text-[var(--ink)]">
+                      {suggestion.title}
+                    </p>
+                    <p className="mt-1 text-sm leading-7 text-[var(--muted)]">
+                      {suggestion.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </article>
+
+            <article className="rounded-[1.6rem] border border-[var(--line)] bg-[var(--paper)] p-4 sm:p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">
+                Observed facts
+              </p>
+              <dl className="mt-3 grid gap-3 text-sm leading-7 text-[var(--ink)]">
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                    Normalized URL
+                  </dt>
+                  <dd>{state.normalizedUrl}</dd>
                 </div>
-              </article>
-            </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                    Primary heading
+                  </dt>
+                  <dd>{state.snapshot.primaryHeading ?? "No H1 detected"}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                    Description
+                  </dt>
+                  <dd>
+                    {state.snapshot.pageDescription ?? "No meta description found"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+                    CTA labels
+                  </dt>
+                  <dd>
+                    {state.review.signals.callToActions.length > 0
+                      ? state.review.signals.callToActions.join(", ")
+                      : "No obvious CTA labels detected"}
+                  </dd>
+                </div>
+              </dl>
+            </article>
           </div>
         )}
       </section>
