@@ -13,9 +13,16 @@ This repo is for Proof Pack, a user-facing product that should be delivered thro
 - Prefer Linear MCP for Linear project and issue alignment.
 - Prefer `playwright-cli` for automated browser validation and proof.
 
+## Repo Commands
+
+- `pnpm dev`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm build`
+
 ## Workflow Contract
 
-- Keep the first harness generic until `write-a-prd -> prd-to-plan -> prd-to-issues` has established the real product shape.
 - Use exactly one shared Linear project for Proof Pack before creating any Linear issues.
 - Do not create unprojected Linear issues.
 - Default to one issue, one branch, and one PR.
@@ -45,5 +52,4 @@ This repo is for Proof Pack, a user-facing product that should be delivered thro
 
 ## Current Next Step
 
-Use `write-a-prd` for Proof Pack, then `prd-to-plan`, then `prd-to-issues`, then return for a second-pass README and guidance update.
-
+Complete `RAJ-33` / GitHub issue `#2`, then move into `RAJ-34` and `RAJ-35` for review generation, deployment, and proof.

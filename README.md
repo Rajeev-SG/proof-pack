@@ -1,40 +1,72 @@
 # Proof Pack
 
-Proof Pack is a new product repo for a lightweight launch-review tool that turns a public webpage URL into a concise review pack for indie makers and consultants.
+Proof Pack is a lightweight launch-review tool for indie makers and consultants. A user pastes a public webpage URL and gets a concise review pack covering what the page appears to do, where the hierarchy loses clarity, likely accessibility or mobile risks, concrete improvement suggestions, and a ship-readiness score.
 
 ## Lifecycle Stage
 
-This repository is in the generic harness and planning stage. The repo is scaffolded for issue-driven delivery, but the product shape, implementation plan, and execution backlog are intentionally being finalized through the workflow chain.
+This repository is in active MVP implementation through the issue-driven workflow. Planning artifacts exist, the product stack is live, and execution is moving through GitHub issues, Linear issues, branches, PRs, deploys, and browser proof.
+
+## Current Stack
+
+- Next.js 16 App Router
+- React 19
+- Tailwind CSS 4
+- Vitest for targeted unit coverage
+- Vercel for the cheapest sensible deploy path
+
+## Verified Commands
+
+```bash
+pnpm install
+pnpm dev
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+```
 
 ## Source Of Truth
 
-- `README.md`: current repo purpose, lifecycle stage, and next step
+- `docs/prd/proof-pack-mvp.md`: product requirements and scope boundaries
+- `plans/proof-pack-mvp.md`: tracer-bullet implementation plan
+- `docs/issues/`: repo-local copies of the execution issue bodies
+- `README.md`: current product and workflow overview
 - `AGENTS.md`: repo-local agent workflow and validation guidance
 - `CLAUDE.md`: Claude-facing mirror of repo workflow guidance
-- `plans/`: local implementation plans produced by `prd-to-plan`
 - `docs/ops/secrets.md`: app secret contract and Infisical guidance
 - `docs/ops/vendor-auth.md`: vendor auth checks for GitHub, Vercel, Cloudflare, and Google Cloud
 - `.github/pull_request_template.md`: reusable one-branch, one-PR delivery template
 
 ## Exact Next Step
 
-Run `write-a-prd`, then `prd-to-plan`, then `prd-to-issues`. Only run `docs-sweep` if the PRD exposes real external unknowns that need a stored research pack before planning.
+Finish issue `#2` / `RAJ-33`, open or reuse its PR, then move to issue `#3` / `RAJ-34` for full review-pack generation and issue `#4` / `RAJ-35` for polish, deployment, and proof.
 
-## Current Assumptions
+## Workflow State
 
-- Repo root: `/Users/rajeev/Code/proof-pack`
-- GitHub issues and Linear issues will be kept aligned through one shared Linear project for this product
-- Deploy target will favor the cheapest sensible hosted path supported by the environment, likely Vercel unless the PRD reveals a better fit
-- User-facing changes must pass the layered design gate and real browser proof on desktop and mobile before being called complete
+- GitHub repo: `https://github.com/Rajeev-SG/proof-pack`
+- Shared Linear project: `Proof Pack`
+- PRD issue: GitHub `#1`, Linear `RAJ-32`
+- Execution issues:
+  - GitHub `#2`, Linear `RAJ-33`: foundation and URL intake
+  - GitHub `#3`, Linear `RAJ-34`: review-pack generation
+  - GitHub `#4`, Linear `RAJ-35`: polish, deploy, and proof
+- Docs-sweep was intentionally skipped because the blank repo and chosen stack did not present enough external unknowns to justify a stored research pack before planning
 
-## Expected Workflow
+## Deployment Guidance
 
-1. Bootstrap the repo harness
-2. Create a PRD issue and paired Linear planning issue
-3. Convert the PRD into a local plan
-4. Convert the PRD into implementation issues aligned to the shared Linear project
-5. Tighten the README and repo guidance with real commands and deploy details
-6. Implement the MVP through one issue branch and one reusable PR
-7. Deploy to a live URL
-8. Run `design-proof` and `acceptance-proof`
+Use Vercel CLI from the repo root:
 
+```bash
+vercel
+vercel deploy --prod
+```
+
+The final live URL used for proof will be written back into the README, PR, and Linear close-out during issue `#4`.
+
+## Delivery Contract
+
+1. One issue, one branch, one PR by default
+2. Detailed commit messages with `Why`, `What`, and `Validation`
+3. Keep GitHub and Linear cross-linked
+4. Run the layered design gate for user-facing work
+5. Do not move Linear issues to `Done` until merge, deploy, and proof are all complete

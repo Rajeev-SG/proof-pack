@@ -5,19 +5,23 @@ Use this repo through the issue-driven workflow.
 ## Defaults
 
 - Prefer `pnpm`, `gh`, Linear MCP, and `playwright-cli`
-- Keep the repo generic until the PRD and backlog exist
 - Reuse one branch and one PR per implementation issue
 - Use the repo PR template and detailed commit messages
 
-## Planning Chain
+## Repo Commands
 
-1. `write-a-prd`
-2. `docs-sweep` only if justified by external unknowns
-3. `prd-to-plan`
-4. `prd-to-issues`
-5. second-pass README and guidance tightening
+- `pnpm dev`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm build`
+
+## Active Workflow
+
+1. `RAJ-33` / GitHub `#2`: foundation and URL intake
+2. `RAJ-34` / GitHub `#3`: review-pack generation
+3. `RAJ-35` / GitHub `#4`: polish, deploy, and proof
 
 ## Proof Bar
 
 User-facing changes require both design proof and acceptance proof on desktop and mobile before the work is complete.
-

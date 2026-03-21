@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --paper: oklch(0.97 0.02 75);
+  --paper-strong: oklch(0.93 0.03 75);
+  --ink: oklch(0.27 0.03 35);
+  --muted: oklch(0.52 0.04 35);
+  --accent: oklch(0.61 0.1 28);
+  --accent-soft: oklch(0.88 0.04 28);
+  --line: oklch(0.84 0.03 55);
+  --shadow: color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-sora);
+  --font-display: var(--font-newsreader);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, color-mix(in oklab, var(--accent-soft) 65%, transparent) 0%, transparent 42%),
+    linear-gradient(180deg, color-mix(in oklab, white 30%, var(--paper)) 0%, var(--paper) 100%);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent-soft) 70%, white);
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 48%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 40%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
