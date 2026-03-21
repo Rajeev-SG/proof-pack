@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { ReviewInputError } from "@/lib/review/errors";
+import { buildReviewPack } from "@/lib/review/generate";
 import { probePublicPage } from "@/lib/review/probe";
 import { normalizePublicUrl } from "@/lib/review/url";
 
@@ -11,13 +12,14 @@ export async function POST(request: Request) {
     const normalizedUrl = normalizePublicUrl(
       typeof url === "string" ? url : "",
     );
-    const probe = await probePublicPage(normalizedUrl);
+    const snapshot = await probePublicPage(normalizedUrl);
+    const review = buildReviewPack(snapshot);
 
     return NextResponse.json({
-      status: "reachable" as const,
+      status: "complete" as const,
       normalizedUrl: normalizedUrl.toString(),
-      pageTitle: probe.pageTitle,
-      pageDescription: probe.pageDescription,
+      snapshot,
+      review,
     });
   } catch (error) {
     if (error instanceof ReviewInputError) {

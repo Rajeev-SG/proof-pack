@@ -52,4 +52,4 @@ This repo is for Proof Pack, a user-facing product that should be delivered thro
 
 ## Current Next Step
 
-Complete `RAJ-33` / GitHub issue `#2`, then move into `RAJ-34` and `RAJ-35` for review generation, deployment, and proof.
+Complete `RAJ-34` / GitHub issue `#3`, then move into `RAJ-35` for deployment and final proof.

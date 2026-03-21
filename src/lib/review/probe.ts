@@ -1,27 +1,53 @@
+import * as cheerio from "cheerio";
+
 import { ReviewInputError } from "@/lib/review/errors";
+import type { PageSnapshot } from "@/lib/review/types";
 
-type ProbeResult = {
-  pageTitle: string | null;
-  pageDescription: string | null;
-};
-
-function extractTagContent(markup: string, tagName: string) {
-  const match = markup.match(
-    new RegExp(`<${tagName}[^>]*>([^<]*)<\\/${tagName}>`, "i"),
-  );
-
-  return match?.[1]?.trim() || null;
+function cleanText(value: string) {
+  return value.replace(/\s+/g, " ").trim();
 }
 
-function extractMetaDescription(markup: string) {
-  const match = markup.match(
-    /<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i,
+function uniqueTexts(values: string[]) {
+  return Array.from(
+    new Set(values.map(cleanText).filter((value) => value.length > 0)),
   );
-
-  return match?.[1]?.trim() || null;
 }
 
-export async function probePublicPage(url: URL): Promise<ProbeResult> {
+function getCallToActions($: cheerio.CheerioAPI) {
+  const actionWords = [
+    "start",
+    "book",
+    "try",
+    "join",
+    "talk",
+    "contact",
+    "buy",
+    "subscribe",
+    "sign",
+    "request",
+    "see",
+    "watch",
+    "launch",
+    "get",
+  ];
+
+  const texts = $("a, button, input[type='submit']")
+    .map((_, element) => {
+      const node = $(element);
+      return cleanText(
+        node.is("input") ? node.attr("value") ?? "" : node.text(),
+      );
+    })
+    .get()
+    .filter((value) => value.length > 0 && value.length <= 36)
+    .filter((value) =>
+      actionWords.some((word) => value.toLowerCase().includes(word)),
+    );
+
+  return uniqueTexts(texts).slice(0, 5);
+}
+
+export async function probePublicPage(url: URL): Promise<PageSnapshot> {
   let response: Response;
 
   try {
@@ -55,9 +81,44 @@ export async function probePublicPage(url: URL): Promise<ProbeResult> {
   }
 
   const markup = await response.text();
+  const $ = cheerio.load(markup);
+  const bodyText = cleanText($("body").text());
+  const primaryHeading = cleanText($("h1").first().text()) || null;
+  const paragraphSamples = uniqueTexts(
+    $("main p, article p, section p, p")
+      .map((_, element) => $(element).text())
+      .get(),
+  ).slice(0, 3);
+
+  const imageNodes = $("img").toArray();
+  const missingAltCount = imageNodes.filter((element) => {
+    const alt = $(element).attr("alt");
+    return alt === undefined;
+  }).length;
 
   return {
-    pageTitle: extractTagContent(markup, "title"),
-    pageDescription: extractMetaDescription(markup),
+    normalizedUrl: url.toString(),
+    pageTitle: cleanText($("title").first().text()) || null,
+    pageDescription:
+      cleanText($("meta[name='description']").attr("content") ?? "") || null,
+    primaryHeading,
+    secondaryHeadings: uniqueTexts(
+      $("h2, h3")
+        .map((_, element) => $(element).text())
+        .get(),
+    ).slice(0, 6),
+    callToActions: getCallToActions($),
+    paragraphSamples,
+    lang: $("html").attr("lang") ?? null,
+    hasViewport: $("meta[name='viewport']").length > 0,
+    navLinkCount: uniqueTexts(
+      $("header a, nav a")
+        .map((_, element) => $(element).text())
+        .get(),
+    ).length,
+    imageCount: imageNodes.length,
+    missingAltCount,
+    bodyWordCount: bodyText.length > 0 ? bodyText.split(/\s+/).length : 0,
+    h1WordCount: primaryHeading ? primaryHeading.split(/\s+/).length : 0,
   };
 }
