@@ -27,6 +27,12 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - run: |
+          cat > pnpm-workspace.yaml <<YAML
+          allowBuilds:
+            sharp: true
+            unrs-resolver: true
+          YAML
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
